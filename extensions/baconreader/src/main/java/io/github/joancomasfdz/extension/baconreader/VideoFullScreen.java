@@ -153,6 +153,8 @@ public final class VideoFullScreen {
             switchTargetView(player, inline, playerView);
             followControls(playerView, buttons);
             dialog.show();
+            // A video that arrives playing doesn't show the controls, nor the exit button with them.
+            playerView.getClass().getMethod("showController").invoke(playerView);
             // The theme hides the status bar. Hiding the navigation bar too would show Android's "Viewing full
             // screen" message over the video, the first time.
             if (dialog.getWindow() != null) {
