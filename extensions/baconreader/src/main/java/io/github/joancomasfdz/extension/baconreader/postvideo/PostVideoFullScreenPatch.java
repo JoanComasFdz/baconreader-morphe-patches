@@ -19,8 +19,9 @@ import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
 import io.github.joancomasfdz.extension.baconreader.settings.Settings;
 
 /**
- * The video of a post's detail view gets the full screen button of a comment's video, over its top right corner while
- * its controls show. PostMediaHandler is also used by the full-screen photo viewer, already full screen, and the
+ * The video of a post's detail view gets the full screen button of a comment's video, over its top right corner. It
+ * always shows: a tap on the post's video pauses or plays it (PostMediaHandler's own listener), and its controls show
+ * only while it's paused. PostMediaHandler is also used by the full-screen photo viewer, already full screen, and the
  * browser, which keep their player as it is.
  */
 @SuppressWarnings("unused")
@@ -61,7 +62,6 @@ public final class PostVideoFullScreenPatch {
             LinearLayout row = VideoFullScreen.buttonRow(context, full);
             page.addView(row, VideoFullScreen.buttonRowParams(context));
             ROWS.put(videoView, row);
-            VideoFullScreen.followControls(videoView, row);
         } catch (Exception ex) {
             ErrorDialog.printException(() -> "Could not add the full screen button", ex);
         }

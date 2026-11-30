@@ -112,7 +112,7 @@ In the Images and videos section:
 |---|---|---|
 | Full screen button | `revanced_baconreader_post_video_full_screen_button` | On |
 
-The button shows over the video of a post's detail view, whose `PostMediaHandler` listener is `DetailLinkFragment$6`, while its controls show. The full screen is the one of videos in comments, shared by both patches.
+The button shows over the video of a post's detail view, whose `PostMediaHandler` listener is `DetailLinkFragment$6`, whether its controls show or not: a tap on that video pauses or plays it, and its controls show only while it's paused. The full screen is the one of videos in comments, shared by both patches.
 
 ### Reddit chat settings
 
