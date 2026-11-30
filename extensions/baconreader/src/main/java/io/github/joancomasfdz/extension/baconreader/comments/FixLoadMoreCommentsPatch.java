@@ -121,7 +121,8 @@ public final class FixLoadMoreCommentsPatch {
 
         /**
          * A "more" under a comment: the comment's thread holds the comments it hides, its replies or further down,
-         * which keep their depth below the comment.
+         * which keep their depth below the comment. A "more" with no children is where Reddit cut a deep thread
+         * ("continue this thread"): it hides all the comment's replies.
          */
         private void loadFromParent(String parentId, String error) {
             Set<String> wanted = new HashSet<>(children());
@@ -132,7 +133,11 @@ public final class FixLoadMoreCommentsPatch {
                     return;
                 }
                 List<Thing> found = new ArrayList<>();
-                collect(parent.replies, wanted, found);
+                if (wanted.isEmpty()) {
+                    if (parent.replies != null) found.addAll(parent.replies);
+                } else {
+                    collect(parent.replies, wanted, found);
+                }
                 Integer shown = depthInThread(parentId);
                 int depth = shown != null ? shown : parent.depth;
                 if (!found.isEmpty()) {
