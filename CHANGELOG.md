@@ -1,3 +1,10 @@
+## [1.11.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* drop "(0 replies)" from "load more comments" ([c85ce03](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c85ce03ed7c66baf015e2e2f771aa257215ea49d))
+* load the replies where Reddit cuts a deep thread ([ddc6f58](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/ddc6f58e3b1ee599e838e596a348977fe5fe0713))
+
 ## [1.11.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-11-30)
 
 ### 🐛 Bug Fixes
