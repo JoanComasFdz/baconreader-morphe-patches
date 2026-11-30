@@ -16,7 +16,6 @@ import java.util.WeakHashMap;
 
 import io.github.joancomasfdz.extension.baconreader.VideoFullScreen;
 import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
-import io.github.joancomasfdz.extension.baconreader.settings.Settings;
 
 /**
  * The video of a post's detail view gets the full screen button of a comment's video, over its top right corner. It
@@ -43,7 +42,6 @@ public final class PostVideoFullScreenPatch {
     public static void addButton(Object handler, Object player) {
         try {
             if (handler == null || player == null) return;
-            if (!Settings.POST_VIDEO_FULL_SCREEN_BUTTON.get()) return;
             Object listener = get(handler, "listener");
             if (listener == null || !DETAIL_LISTENER.equals(listener.getClass().getName())) return;
             final View videoView = (View) get(handler, "videoView");

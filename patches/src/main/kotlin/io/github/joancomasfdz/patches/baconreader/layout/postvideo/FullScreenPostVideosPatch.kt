@@ -8,7 +8,6 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import io.github.joancomasfdz.patches.baconreader.misc.extension.EXTENSION_PACKAGE
 import io.github.joancomasfdz.patches.baconreader.misc.extension.sharedExtensionPatch
-import io.github.joancomasfdz.patches.baconreader.misc.settings.markPatchIncluded
 import io.github.joancomasfdz.patches.baconreader.misc.settings.settingsPatch
 import io.github.joancomasfdz.patches.shared.Constants.COMPATIBILITY_BACONREADER
 import io.github.joancomasfdz.patches.shared.Constants.COMPATIBILITY_BACONREADER_PREMIUM
@@ -39,13 +38,12 @@ val fullScreenPostVideosPatch = bytecodePatch(
     name = "Full screen post videos",
     description = "Adds a full screen button to the video of a post's detail view, as on videos in comments.",
 ) {
+    // No settings of its own: settingsPatch adds the strings its buttons say to screen readers, and the error dialog.
     dependsOn(sharedExtensionPatch, settingsPatch, videoFullScreenIdResourcePatch)
 
     compatibleWith(COMPATIBILITY_BACONREADER, COMPATIBILITY_BACONREADER_PREMIUM)
 
     execute {
-        markPatchIncluded("fullScreenPostVideos")
-
         // onCreateVideo(player): the extension adds the button over the post's player view.
         OnCreateVideoFingerprint.method.addInstruction(
             0,
