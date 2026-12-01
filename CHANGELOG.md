@@ -1,3 +1,29 @@
+## [1.11.0-dev.3](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** Fix Redgifs API asks for its token on the connection of the requests that use it ([c3d2276](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c3d22763ddd032d90760afccda6a0f5045c66210))
+
+## [1.11.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* drop "(0 replies)" from "load more comments" ([c85ce03](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c85ce03ed7c66baf015e2e2f771aa257215ea49d))
+* load the replies where Reddit cuts a deep thread ([ddc6f58](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/ddc6f58e3b1ee599e838e596a348977fe5fe0713))
+
+## [1.11.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** show Full screen post videos' button whether the post video's controls show or not ([726083b](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/726083b010df3b323784c1b49dc1c7414cbd33a0))
+* **baconreader:** show the full screen's controls, and its exit button, when a video opens in it ([913a871](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/913a8710d5641e1f6bdc3d00201b3cc05495f922))
+* **e2e:** keep a recording part's start when the screen turns ([181675d](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/181675db6a939a643b9897db7375e903d212bfae))
+
+### ✨ New Features
+
+* **baconreader:** add Full screen post videos, the comment video's full screen button on a post's video ([a699568](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/a699568e48153ac3827bd10799e8c0474ffc7556))
+* **baconreader:** always show Full screen post videos' button, without a setting ([3b7e109](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/3b7e10950743db5b102901f8b2c7302787786e77))
+
 ## [1.10.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.9.0...v1.10.0) (2026-11-16)
 
 ### 🐛 Bug Fixes
