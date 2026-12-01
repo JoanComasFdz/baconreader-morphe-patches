@@ -1,3 +1,9 @@
+## [1.11.0-dev.3](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** Fix Redgifs API asks for its token on the connection of the requests that use it ([c3d2276](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c3d22763ddd032d90760afccda6a0f5045c66210))
+
 ## [1.11.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.1...v1.11.0-dev.2) (2026-11-30)
 
 ### 🐛 Bug Fixes
