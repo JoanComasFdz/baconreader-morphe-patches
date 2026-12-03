@@ -46,7 +46,7 @@ public final class SubredditWikisPatch {
     private static final String BRIDGE = "BaconReaderWikiLinks";
 
     /**
-     * Sends taps on Reddit links that aren't to a wiki to the bridge, before Reddit's website opens them itself.
+     * Sends taps on links that aren't to a wiki page to the bridge, before Reddit's website opens them itself.
      * Links inside Reddit's web components are found through the event's composed path.
      */
     private static final String LINK_SCRIPT = "(function () {"
@@ -58,8 +58,9 @@ public final class SubredditWikisPatch {
             + "    var node = path[i];"
             + "    if (!node || node.tagName !== 'A' || !node.href) continue;"
             + "    var url; try { url = new URL(node.href, location.href); } catch (e) { return; }"
-            + "    if (!/(^|\\.)reddit\\.com$/i.test(url.hostname)) return;"
-            + "    if (/^\\/r\\/[^\\/]+\\/wiki(\\/|$)/i.test(url.pathname)) return;"
+            + "    if (url.protocol !== 'https:' && url.protocol !== 'http:') return;"
+            + "    if (/(^|\\.)reddit\\.com$/i.test(url.hostname)"
+            + "        && /^\\/r\\/[^\\/]+\\/wiki(\\/|$)/i.test(url.pathname)) return;"
             + "    event.preventDefault(); event.stopImmediatePropagation();"
             + "    " + BRIDGE + ".open(url.href);"
             + "    return;"
@@ -148,32 +149,36 @@ public final class SubredditWikisPatch {
     }
 
     /**
-     * Called first when a page in BaconReader's browser opens a link the WebView sees. On a wiki page, a Reddit link
-     * that isn't to a wiki opens in BaconReader. Whether it was opened.
+     * Called first when a page in BaconReader's browser opens a link the WebView sees. On a wiki page, a link that
+     * isn't to a wiki page opens as from a comment. Whether it was opened outside the page.
      */
     public static boolean openFromWiki(WebView view, String url) {
         try {
-            if (view == null || url == null || !isWikiPage(view.getUrl())) return false;
-            if (!LinkProcessor.isReddit(url) || isWikiPage(url)) return false;
-            return openInApp(view.getContext(), url);
+            if (view == null || !isWikiPage(view.getUrl()) || !isWebLink(url) || isWikiPage(url)) return false;
+            return openAsFromComment(view.getContext(), url);
         } catch (Exception ex) {
             ErrorDialog.printException(() -> "Could not open " + url + " from the wiki", ex);
             return false;
         }
     }
 
-    /** Opens a Reddit link in BaconReader's screen for it. Whether it has one: other pages stay in the browser. */
-    private static boolean openInApp(Context context, String url) {
+    /**
+     * Opens a link as BaconReader opens one in a comment: a Reddit link in its screen for it, another site in a browser
+     * screen of its own, or in the browser or app the settings send it to, whose "Open in Browser" opens that site.
+     * Whether it was opened: a Reddit page BaconReader has no screen for stays in the wiki's browser.
+     */
+    private static boolean openAsFromComment(Context context, String url) {
         Intent intent = new LinkProcessor(context, url).getIntent();
         if (intent == null) return false;
         ComponentName component = intent.getComponent();
-        if (component == null || BrowserActivity.class.getName().equals(component.getClassName())) return false;
+        boolean browser = component == null || BrowserActivity.class.getName().equals(component.getClassName());
+        if (browser && LinkProcessor.isReddit(url)) return false;
         if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
         return true;
     }
 
-    /** What the wiki's script calls, on a thread of the WebView's, for a tap on a Reddit link that isn't a wiki's. */
+    /** What the wiki's script calls, on a thread of the WebView's, for a tap on a link that isn't to a wiki page. */
     private static final class WikiLinks {
         private final WebView view;
 
@@ -185,9 +190,9 @@ public final class SubredditWikisPatch {
         public void open(String url) {
             view.post(() -> {
                 try {
-                    // Any page can call this: only a wiki page's links, and only Reddit's, leave the browser.
-                    if (url == null || !LinkProcessor.isReddit(url)) return;
-                    if (!isWikiPage(view.getUrl()) || isWikiPage(url) || !openInApp(view.getContext(), url)) {
+                    // Any page can call this: only a wiki page's links leave its browser, as a tap on them would.
+                    if (!isWebLink(url)) return;
+                    if (!isWikiPage(view.getUrl()) || isWikiPage(url) || !openAsFromComment(view.getContext(), url)) {
                         view.loadUrl(url);
                     }
                 } catch (Exception ex) {
@@ -207,6 +212,12 @@ public final class SubredditWikisPatch {
                 .appendPath("index")
                 .build();
         context.startActivity(new Intent(context, BrowserActivity.class).setData(wiki));
+    }
+
+    private static boolean isWebLink(String url) {
+        if (url == null) return false;
+        String scheme = Uri.parse(url).getScheme();
+        return "https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme);
     }
 
     /** Whether the link is a page of a subreddit's wiki, as LinkProcessor tells wiki links apart. */

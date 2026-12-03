@@ -57,7 +57,7 @@ private val wikiIconResourcePatch = resourcePatch {
 val subredditWikisPatch = bytecodePatch(
     name = "Subreddit wikis",
     description = "Adds Wiki to a subreddit's sidebar and \"View Wiki\" to the post list's menu, which open the " +
-        "subreddit's wiki in BaconReader's browser. Reddit links in a wiki open in BaconReader.",
+        "subreddit's wiki in BaconReader's browser. Links in a wiki open as they do in a comment.",
 ) {
     compatibleWith(COMPATIBILITY_BACONREADER, COMPATIBILITY_BACONREADER_PREMIUM)
 

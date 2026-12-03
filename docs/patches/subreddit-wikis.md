@@ -11,8 +11,9 @@ A subreddit's wiki opens from its sidebar and from the post list's menu.
   Popular, Friends and multireddits, which have no wiki.
 - Both open the subreddit's wiki on Reddit's website, in BaconReader's browser, as links to a wiki already did. Reddit
   shows it without a login: "PAGE SECTIONS" lists its headings.
-- In the wiki, links to other wiki pages stay in the browser, and other Reddit links open in BaconReader: a
-  subreddit's post list, a post or a user.
+- In the wiki, links to other wiki pages stay in the browser. Other links open as they do in a comment: a Reddit link
+  in BaconReader (a subreddit's post list, a post or a user), and another site in a browser screen of its own, whose
+  "Open in Browser" opens it in your browser or its app, such as YouTube.
 
 No settings.
 
