@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: 2026 JoanComasFdz -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- scenarios: -->
+
+# Subreddit wikis
+
+A subreddit's wiki opens from its sidebar and from the post list's menu.
+
+- A subreddit's sidebar gets "WIKI", under "MODERATORS".
+- The post list's "More options" menu gets "View Wiki", after "View Sidebar". It's greyed out on Front Page, All,
+  Popular, Friends and multireddits, which have no wiki.
+- Both open the subreddit's wiki on Reddit's website, in BaconReader's browser, as links to a wiki already did. Reddit
+  shows it without a login: "PAGE SECTIONS" lists its headings.
+- In the wiki, links to other wiki pages stay in the browser, and other Reddit links open in BaconReader: a
+  subreddit's post list, a post or a user.
+
+No settings.
+
+**Limits**:
+- The wiki is Reddit's website, with its own header and "Open App" button. The first time, Reddit asks about cookies.
+- Reddit's apps API serves wikis only to a login that BaconReader's doesn't have, and Reddit's website has no list of
+  a wiki's pages: open them from the wiki's links.
+- A subreddit without a wiki shows Reddit's page that its "index" does not exist.

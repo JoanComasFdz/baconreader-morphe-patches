@@ -1,0 +1,294 @@
+// SPDX-FileCopyrightText: 2026 JoanComasFdz
+// SPDX-License-Identifier: GPL-3.0-only
+
+package io.github.joancomasfdz.extension.baconreader.wiki;
+
+import static app.morphe.extension.shared.StringRef.str;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.TypedValue;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.onelouder.baconreader.BrowserActivity;
+import com.onelouder.baconreader.LinkProcessor;
+import com.onelouder.baconreader.reddit.Subreddit;
+
+import java.util.List;
+
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
+import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
+
+/**
+ * A subreddit's wiki, on Reddit's website in BaconReader's own browser, which BaconReader already opens for links to
+ * a wiki. Reddit serves wikis to apps only with a login that has the wikiread scope.
+ */
+@SuppressWarnings("unused")
+public final class SubredditWikisPatch {
+    private static final int WIKI_ITEM_ID = 0x00574b49;
+    private static final String WIKI_ROW_TAG = "baconreader_patches_wiki";
+    private static final String ICON = "baconreader_patches_wiki";
+    private static final String BRIDGE = "BaconReaderWikiLinks";
+
+    /**
+     * Sends taps on Reddit links that aren't to a wiki to the bridge, before Reddit's website opens them itself.
+     * Links inside Reddit's web components are found through the event's composed path.
+     */
+    private static final String LINK_SCRIPT = "(function () {"
+            + "if (window.baconReaderWikiLinks) return; window.baconReaderWikiLinks = true;"
+            + "document.addEventListener('click', function (event) {"
+            + "  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;"
+            + "  var path = event.composedPath ? event.composedPath() : [event.target];"
+            + "  for (var i = 0; i < path.length; i++) {"
+            + "    var node = path[i];"
+            + "    if (!node || node.tagName !== 'A' || !node.href) continue;"
+            + "    var url; try { url = new URL(node.href, location.href); } catch (e) { return; }"
+            + "    if (!/(^|\\.)reddit\\.com$/i.test(url.hostname)) return;"
+            + "    if (/^\\/r\\/[^\\/]+\\/wiki(\\/|$)/i.test(url.pathname)) return;"
+            + "    event.preventDefault(); event.stopImmediatePropagation();"
+            + "    " + BRIDGE + ".open(url.href);"
+            + "    return;"
+            + "  }"
+            + "}, true);"
+            + "})();";
+
+    private SubredditWikisPatch() {
+    }
+
+    /** Called when the overflow menu of the post list is prepared: View Wiki, after View Sidebar. */
+    public static void addWikiItem(Menu menu, Object linksetKey) {
+        try {
+            MenuItem item = menu.findItem(WIKI_ITEM_ID);
+            if (item == null) {
+                item = menu.add(Menu.NONE, WIKI_ITEM_ID, Menu.NONE, str("revanced_baconreader_wiki_view"));
+                item.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+            }
+            item.setEnabled(subredditName(linksetKey) != null);
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not add View Wiki to the menu", ex);
+        }
+    }
+
+    /** Called first when an item of the post list's menu is tapped. Whether it was View Wiki. */
+    public static boolean onMenuItem(Activity activity, MenuItem item, Object linksetKey) {
+        if (item == null || item.getItemId() != WIKI_ITEM_ID) return false;
+        try {
+            String name = subredditName(linksetKey);
+            if (name != null) openWiki(activity, name);
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not open the wiki", ex);
+        }
+        return true;
+    }
+
+    /**
+     * The app prepares its menu again only on rotation. Called when another feed is opened and when its posts are
+     * loaded (Random is then resolved to its subreddit).
+     */
+    public static void refreshMenu(Activity activity) {
+        if (activity != null) activity.runOnUiThread(activity::invalidateOptionsMenu);
+    }
+
+    /** Called when the sidebar screen shows a subreddit: Wiki, in a row under Moderators and Multireddits. */
+    public static void addWikiButton(View multireddits, Subreddit subreddit) {
+        try {
+            if (!(multireddits instanceof TextView) || subreddit == null || subreddit.display_name == null) return;
+            String name = subreddit.display_name;
+            if (!(multireddits.getParent() instanceof ViewGroup)) return;
+            ViewGroup row = (ViewGroup) multireddits.getParent();
+            if (!(row.getParent() instanceof ViewGroup)) return;
+            ViewGroup card = (ViewGroup) row.getParent();
+
+            View wikiRow = card.findViewWithTag(WIKI_ROW_TAG);
+            if (wikiRow == null) {
+                wikiRow = wikiRow((TextView) multireddits, card.getChildAt(card.indexOfChild(row) - 1));
+                card.addView(wikiRow, card.indexOfChild(row) + 1);
+            }
+            wikiRow.findViewWithTag(WIKI_ROW_TAG + "_button")
+                    .setOnClickListener(view -> openWiki(view.getContext(), name));
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not add Wiki to the sidebar", ex);
+        }
+    }
+
+    /** Called when BaconReader's browser sets up its WebView, before its first page. */
+    @SuppressLint({"JavascriptInterface", "AddJavascriptInterface"})
+    public static void setUpBrowser(WebView view) {
+        if (view == null) return;
+        try {
+            view.addJavascriptInterface(new WikiLinks(view), BRIDGE);
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not set up the browser for wikis", ex);
+        }
+    }
+
+    /** Called when a page of BaconReader's browser has loaded: on a wiki, taps on Reddit links go to the bridge. */
+    public static void onPageFinished(WebView view, String url) {
+        if (view == null || !isWikiPage(url)) return;
+        try {
+            view.evaluateJavascript(LINK_SCRIPT, null);
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not watch the links of " + url, ex);
+        }
+    }
+
+    /**
+     * Called first when a page in BaconReader's browser opens a link the WebView sees. On a wiki page, a Reddit link
+     * that isn't to a wiki opens in BaconReader. Whether it was opened.
+     */
+    public static boolean openFromWiki(WebView view, String url) {
+        try {
+            if (view == null || url == null || !isWikiPage(view.getUrl())) return false;
+            if (!LinkProcessor.isReddit(url) || isWikiPage(url)) return false;
+            return openInApp(view.getContext(), url);
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not open " + url + " from the wiki", ex);
+            return false;
+        }
+    }
+
+    /** Opens a Reddit link in BaconReader's screen for it. Whether it has one: other pages stay in the browser. */
+    private static boolean openInApp(Context context, String url) {
+        Intent intent = new LinkProcessor(context, url).getIntent();
+        if (intent == null) return false;
+        ComponentName component = intent.getComponent();
+        if (component == null || BrowserActivity.class.getName().equals(component.getClassName())) return false;
+        if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+        return true;
+    }
+
+    /** What the wiki's script calls, on a thread of the WebView's, for a tap on a Reddit link that isn't a wiki's. */
+    private static final class WikiLinks {
+        private final WebView view;
+
+        WikiLinks(WebView view) {
+            this.view = view;
+        }
+
+        @JavascriptInterface
+        public void open(String url) {
+            view.post(() -> {
+                try {
+                    // Any page can call this: only a wiki page's links, and only Reddit's, leave the browser.
+                    if (url == null || !LinkProcessor.isReddit(url)) return;
+                    if (!isWikiPage(view.getUrl()) || isWikiPage(url) || !openInApp(view.getContext(), url)) {
+                        view.loadUrl(url);
+                    }
+                } catch (Exception ex) {
+                    ErrorDialog.printException(() -> "Could not open " + url + " from the wiki", ex);
+                }
+            });
+        }
+    }
+
+    private static void openWiki(Context context, String subreddit) {
+        Uri wiki = new Uri.Builder()
+                .scheme("https")
+                .authority("www.reddit.com")
+                .appendPath("r")
+                .appendPath(subreddit)
+                .appendPath("wiki")
+                .appendPath("index")
+                .build();
+        context.startActivity(new Intent(context, BrowserActivity.class).setData(wiki));
+    }
+
+    /** Whether the link is a page of a subreddit's wiki, as LinkProcessor tells wiki links apart. */
+    private static boolean isWikiPage(String url) {
+        if (url == null) return false;
+        Uri uri = Uri.parse(url);
+        String host = uri.getHost();
+        if (host == null || !(host.equals("reddit.com") || host.endsWith(".reddit.com"))) return false;
+        List<String> segments = uri.getPathSegments();
+        return segments.size() >= 3 && "r".equals(segments.get(0)) && "wiki".equals(segments.get(2));
+    }
+
+    /** The subreddit the post list shows, or null for a feed that isn't one, as View Sidebar finds it. */
+    private static String subredditName(Object linksetKey) throws Exception {
+        if (linksetKey == null) return null;
+        // Random is resolved to its subreddit once the posts are loaded.
+        Object redditId = Class.forName("com.onelouder.baconreader.data.LinksetManager")
+                .getMethod("getResolvedRedditId", linksetKey.getClass())
+                .invoke(null, linksetKey);
+        if (redditId == null) return null;
+        if (!Boolean.TRUE.equals(redditId.getClass().getMethod("isPureSubreddit").invoke(redditId))) return null;
+        Object name = redditId.getClass().getMethod("getName").invoke(redditId);
+        // The app counts Popular as a subreddit, but it has no wiki.
+        if (name == null || "popular".equalsIgnoreCase(name.toString())) return null;
+        return name.toString();
+    }
+
+    /** A row like the one of Moderators and Multireddits, with Wiki under Moderators. */
+    private static View wikiRow(TextView multireddits, View divider) {
+        Context context = multireddits.getContext();
+        LinearLayout wrapper = new LinearLayout(context);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.setTag(WIKI_ROW_TAG);
+        if (divider != null && divider.getBackground() != null && divider.getBackground().getConstantState() != null) {
+            View line = new View(context);
+            line.setBackground(divider.getBackground().getConstantState().newDrawable());
+            wrapper.addView(line, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, divider.getLayoutParams().height));
+        }
+
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        Button wiki = new Button(context);
+        wiki.setTag(WIKI_ROW_TAG + "_button");
+        wiki.setText(str("revanced_baconreader_wiki_button"));
+        wiki.setTextColor(multireddits.getTextColors());
+        wiki.setTextSize(TypedValue.COMPLEX_UNIT_PX, multireddits.getTextSize());
+        wiki.setTypeface(multireddits.getTypeface());
+        wiki.setGravity(multireddits.getGravity());
+        wiki.setMinHeight(multireddits.getMinHeight());
+        wiki.setMinimumHeight(multireddits.getMinimumHeight());
+        if (multireddits.getBackground() != null && multireddits.getBackground().getConstantState() != null) {
+            wiki.setBackground(multireddits.getBackground().getConstantState().newDrawable());
+        }
+        wiki.setPadding(multireddits.getPaddingLeft(), multireddits.getPaddingTop(),
+                multireddits.getPaddingRight(), multireddits.getPaddingBottom());
+        wiki.setCompoundDrawablePadding(multireddits.getCompoundDrawablePadding());
+        int icon = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, ICON);
+        if (icon != 0) {
+            Drawable drawable = context.getDrawable(icon);
+            if (drawable != null) {
+                drawable = drawable.mutate();
+                drawable.setTint(isDark(context) ? Color.WHITE : 0xFF757575);
+                wiki.setCompoundDrawablesWithIntrinsicBounds(drawable, null, null, null);
+            }
+        }
+        row.addView(wiki, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(new View(context), new LinearLayout.LayoutParams(0, 0, 1f));
+        wrapper.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return wrapper;
+    }
+
+    /** Whether BaconReader's theme is a dark one, whose icons are white. */
+    private static boolean isDark(Context context) {
+        TypedValue value = new TypedValue();
+        if (!context.getTheme().resolveAttribute(android.R.attr.colorBackground, value, true)
+                || value.type < TypedValue.TYPE_FIRST_COLOR_INT || value.type > TypedValue.TYPE_LAST_COLOR_INT) {
+            return false;
+        }
+        int color = value.data;
+        double luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255;
+        return luminance < 0.5;
+    }
+}
