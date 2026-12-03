@@ -7,11 +7,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import io.github.joancomasfdz.patches.baconreader.misc.extension.EXTENSION_PACKAGE
 import io.github.joancomasfdz.patches.baconreader.misc.extension.sharedExtensionPatch
 import io.github.joancomasfdz.patches.shared.Constants.COMPATIBILITY_BACONREADER
@@ -50,6 +52,29 @@ private val wikiIconResourcePatch = resourcePatch {
     }
 }
 
+/**
+ * The find bar's field and its count of matches are made in code: these ids, added to the app's ids, name them, so the
+ * e2e tests find them. The extension finds them by name.
+ */
+private val wikiFindIdsResourcePatch = resourcePatch {
+    execute {
+        document("res/values/ids.xml").use { ids ->
+            val resources = ids.getElementsByTagName("resources").item(0)
+            listOf(
+                "baconreader_patches_wiki_find_field",
+                "baconreader_patches_wiki_find_count",
+            ).forEach { name ->
+                resources.appendChild(
+                    ids.createElement("item").apply {
+                        setAttribute("type", "id")
+                        setAttribute("name", name)
+                    },
+                )
+            }
+        }
+    }
+}
+
 // BaconReader has no way to a subreddit's wiki. It opens links to one in its own browser, where Reddit's website
 // shows wikis without a login. Reddit's API serves them only to a login with the wikiread scope, which BaconReader's
 // login doesn't ask for, and Reddit refuses its pages' JSON without a login.
@@ -57,11 +82,12 @@ private val wikiIconResourcePatch = resourcePatch {
 val subredditWikisPatch = bytecodePatch(
     name = "Subreddit wikis",
     description = "Adds Wiki to a subreddit's sidebar and \"View Wiki\" to the post list's menu, which open the " +
-        "subreddit's wiki in BaconReader's browser. Links in a wiki open as they do in a comment.",
+        "subreddit's wiki in BaconReader's browser. Links in a wiki open as they do in a comment, and " +
+        "\"Find in page\" finds a text in the wiki.",
 ) {
     compatibleWith(COMPATIBILITY_BACONREADER, COMPATIBILITY_BACONREADER_PREMIUM)
 
-    dependsOn(sharedExtensionPatch, wikiIconResourcePatch)
+    dependsOn(sharedExtensionPatch, wikiIconResourcePatch, wikiFindIdsResourcePatch)
 
     execute {
         MainActivityOnPrepareOptionsMenuFingerprint.method.addInstructions(
@@ -126,6 +152,44 @@ val subredditWikisPatch = bytecodePatch(
                 0,
                 """
                     invoke-static { p1, p2 }, $EXTENSION_CLASS_DESCRIPTOR->openFromWiki(Landroid/webkit/WebView;Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :original
+                    return v0
+                """,
+                ExternalLabel("original", getInstruction(0)),
+            )
+        }
+
+        // Reddit's website has no search inside a page, and wiki pages are long: "Find in page", in the browser's
+        // menu on a wiki page, opens a find bar under the toolbar.
+        // The call takes the return's place, so the branches that jump to the return also reach it.
+        BrowserActivityOnCreateOptionsMenuFingerprint.method.apply {
+            val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN)
+            val resultRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+            replaceInstruction(
+                returnIndex,
+                "invoke-static { p0, p1 }, $EXTENSION_CLASS_DESCRIPTOR->addFindItem(Landroid/app/Activity;Landroid/view/Menu;)V",
+            )
+            addInstruction(returnIndex + 1, "return v$resultRegister")
+        }
+        BrowserActivityOnOptionsItemSelectedFingerprint.method.apply {
+            addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS_DESCRIPTOR->onBrowserMenuItem(Landroid/app/Activity;Landroid/view/MenuItem;)Z
+                    move-result v0
+                    if-eqz v0, :original
+                    return v0
+                """,
+                ExternalLabel("original", getInstruction(0)),
+            )
+        }
+        // Back closes the find bar before the browser goes back a page.
+        BrowserActivityOnKeyDownFingerprint.method.apply {
+            addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS_DESCRIPTOR->onBrowserKeyDown(Landroid/app/Activity;I)Z
                     move-result v0
                     if-eqz v0, :original
                     return v0
