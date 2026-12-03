@@ -68,6 +68,45 @@ public final class SubredditWikisPatch {
             + "}, true);"
             + "})();";
 
+    /**
+     * Closes Reddit's "View in Reddit App" bar, which Reddit's website shows logged-in visitors at the bottom of the
+     * page, over the wiki. It's found by its text, inside Reddit's web components too: its close button is tapped, so
+     * Reddit remembers, and the bar, the nearest fixed or sticky box around the text, is hidden. Reddit adds it after
+     * the page loads, so the page is watched for its first 30 seconds.
+     */
+    private static final String APP_BAR_SCRIPT = "(function () {"
+            + "if (window.baconReaderWikiAppBar) return; window.baconReaderWikiAppBar = true;"
+            + "function close(text) {"
+            + "  var box = text, hops = 0;"
+            + "  while (box && hops++ < 15) {"
+            + "    if (box.nodeType === 1) { var p = getComputedStyle(box).position;"
+            + "      if (p === 'fixed' || p === 'sticky') break; }"
+            + "    box = box.parentNode || box.host;"
+            + "  }"
+            + "  if (!box || box.nodeType !== 1 || box === document.body || box === document.documentElement) return;"
+            + "  var buttons = [box].concat(Array.prototype.slice.call(box.querySelectorAll('button, [role=button]')));"
+            + "  if (box.shadowRoot) buttons = buttons.concat(Array.prototype.slice.call(box.shadowRoot.querySelectorAll('button')));"
+            + "  for (var i = 0; i < buttons.length; i++) {"
+            + "    var label = (buttons[i].getAttribute && buttons[i].getAttribute('aria-label')) || '';"
+            + "    if (/close|dismiss/i.test(label)) { buttons[i].click(); break; }"
+            + "  }"
+            + "  box.style.setProperty('display', 'none', 'important');"
+            + "}"
+            + "function scan(root) {"
+            + "  var nodes = root.querySelectorAll('*');"
+            + "  for (var i = 0; i < nodes.length; i++) {"
+            + "    var node = nodes[i];"
+            + "    if (node.shadowRoot) scan(node.shadowRoot);"
+            + "    for (var c = node.firstChild; c; c = c.nextSibling) {"
+            + "      if (c.nodeType === 3 && c.textContent.trim() === 'View in Reddit App') close(node);"
+            + "    }"
+            + "  }"
+            + "}"
+            + "var timer = setInterval(function () { scan(document); }, 500);"
+            + "setTimeout(function () { clearInterval(timer); }, 30000);"
+            + "scan(document);"
+            + "})();";
+
     private SubredditWikisPatch() {
     }
 
@@ -143,6 +182,7 @@ public final class SubredditWikisPatch {
         if (view == null || !isWikiPage(url)) return;
         try {
             view.evaluateJavascript(LINK_SCRIPT, null);
+            view.evaluateJavascript(APP_BAR_SCRIPT, null);
         } catch (Exception ex) {
             ErrorDialog.printException(() -> "Could not watch the links of " + url, ex);
         }
