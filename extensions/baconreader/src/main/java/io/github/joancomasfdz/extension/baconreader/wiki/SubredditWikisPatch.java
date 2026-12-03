@@ -14,6 +14,7 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.util.TypedValue;
+import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -28,7 +29,10 @@ import com.onelouder.baconreader.BrowserActivity;
 import com.onelouder.baconreader.LinkProcessor;
 import com.onelouder.baconreader.reddit.Subreddit;
 
+import java.lang.ref.WeakReference;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -41,9 +45,13 @@ import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
 @SuppressWarnings("unused")
 public final class SubredditWikisPatch {
     private static final int WIKI_ITEM_ID = 0x00574b49;
+    private static final int FIND_ITEM_ID = 0x00574b46;
     private static final String WIKI_ROW_TAG = "baconreader_patches_wiki";
     private static final String ICON = "baconreader_patches_wiki";
     private static final String BRIDGE = "BaconReaderWikiLinks";
+
+    /** The WebView of each open BaconReader browser, which the activity keeps in a private field. */
+    private static final Map<Activity, WeakReference<WebView>> BROWSERS = new WeakHashMap<>();
 
     /**
      * Sends taps on links that aren't to a wiki page to the bridge, before Reddit's website opens them itself.
@@ -171,15 +179,23 @@ public final class SubredditWikisPatch {
     public static void setUpBrowser(WebView view) {
         if (view == null) return;
         try {
+            if (view.getContext() instanceof BrowserActivity) {
+                BROWSERS.put((Activity) view.getContext(), new WeakReference<>(view));
+            }
             view.addJavascriptInterface(new WikiLinks(view), BRIDGE);
         } catch (Exception ex) {
             ErrorDialog.printException(() -> "Could not set up the browser for wikis", ex);
         }
     }
 
-    /** Called when a page of BaconReader's browser has loaded: on a wiki, taps on Reddit links go to the bridge. */
+    /**
+     * Called when a page of BaconReader's browser has loaded: on a wiki, taps on Reddit links go to the bridge, and
+     * Find in page is in the menu.
+     */
     public static void onPageFinished(WebView view, String url) {
-        if (view == null || !isWikiPage(url)) return;
+        if (view == null) return;
+        updateFind(view, url);
+        if (!isWikiPage(url)) return;
         try {
             view.evaluateJavascript(LINK_SCRIPT, null);
             view.evaluateJavascript(APP_BAR_SCRIPT, null);
@@ -216,6 +232,67 @@ public final class SubredditWikisPatch {
         if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
         return true;
+    }
+
+    /** Called when BaconReader's browser has made its menu: Find in page, in the overflow menu, on a wiki page. */
+    public static void addFindItem(Activity activity, Menu menu) {
+        try {
+            WebView view = browser(activity);
+            MenuItem item = menu.findItem(FIND_ITEM_ID);
+            if (item == null) {
+                item = menu.add(Menu.NONE, FIND_ITEM_ID, Menu.NONE, str("revanced_baconreader_wiki_find"));
+                item.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+            }
+            item.setVisible(view != null && isWikiPage(view.getUrl()));
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not add Find in page to the menu", ex);
+        }
+    }
+
+    /** Called first when an item of BaconReader's browser's menu is tapped. Whether it was Find in page. */
+    public static boolean onBrowserMenuItem(Activity activity, MenuItem item) {
+        if (item == null || item.getItemId() != FIND_ITEM_ID) return false;
+        try {
+            WebView view = browser(activity);
+            WikiFindBar findBar = view == null ? null : WikiFindBar.of(activity, view);
+            if (findBar != null) findBar.open();
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not open Find in page", ex);
+        }
+        return true;
+    }
+
+    /** Called first when BaconReader's browser gets a key. Whether it was Back, and it closed the find bar. */
+    public static boolean onBrowserKeyDown(Activity activity, int keyCode) {
+        if (keyCode != KeyEvent.KEYCODE_BACK) return false;
+        WikiFindBar findBar = WikiFindBar.existing(activity);
+        if (findBar == null || !findBar.isOpen()) return false;
+        try {
+            findBar.close();
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not close Find in page", ex);
+        }
+        return true;
+    }
+
+    /** Find in page follows the page: in the menu only on a wiki page, and its matches found in each new page. */
+    private static void updateFind(WebView view, String url) {
+        if (!(view.getContext() instanceof BrowserActivity)) return;
+        Activity activity = (Activity) view.getContext();
+        try {
+            activity.invalidateOptionsMenu();
+            WikiFindBar findBar = WikiFindBar.existing(activity);
+            if (findBar == null) return;
+            if (isWikiPage(url)) findBar.onPageFinished();
+            else if (findBar.isOpen()) findBar.close();
+        } catch (Exception ex) {
+            ErrorDialog.printException(() -> "Could not update Find in page for " + url, ex);
+        }
+    }
+
+    private static WebView browser(Activity activity) {
+        WeakReference<WebView> view = BROWSERS.get(activity);
+        return view == null ? null : view.get();
     }
 
     /** What the wiki's script calls, on a thread of the WebView's, for a tap on a link that isn't to a wiki page. */
