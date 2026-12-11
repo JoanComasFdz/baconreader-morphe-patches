@@ -78,10 +78,11 @@ public final class SubredditWikisPatch {
 
     /**
      * Closes Reddit's "View in Reddit App" bar, which Reddit's website shows logged-in visitors at the bottom of the
-     * page, over the wiki: a modal sheet that dims the page and takes its taps. It's found by its text, inside Reddit's
-     * web components and their slots too. Its close button, found in any of the components around it, is tapped, so
-     * Reddit closes it and remembers. Without one, or if the bar stays, its dialog is closed, its box hidden and the
-     * page's scroll unlocked. Reddit adds it after the page loads, so the page is watched for its first 30 seconds.
+     * page, over the wiki. It's a sheet component (#xpromo-bottom-sheet) whose shadow root holds a fixed backdrop over
+     * the whole page and the bar's panel, with the bar's text and buttons slotted in from the page. It's found by its
+     * text, through the components and slots around it. Its close button, anywhere in the sheet, is tapped, so Reddit
+     * closes it and remembers. Without one, or if the bar or its backdrop stays, the sheet is hidden and the page's
+     * scroll unlocked. Reddit adds it after the page loads, so the page is watched for its first 30 seconds.
      */
     private static final String APP_BAR_SCRIPT = "(function () {"
             + "if (window.baconReaderWikiAppBar) return; window.baconReaderWikiAppBar = true;"
@@ -117,27 +118,30 @@ public final class SubredditWikisPatch {
             + "  return /close/i.test(button.innerHTML);"
             + "}"
             + "function handle(text) {"
-            + "  var node = text, hops = 0, dialog = null, sheet = null, fixed = null, bottom = null;"
+            + "  var node = text, hops = 0, dialog = null, sheet = null, topFixed = null, bottom = null;"
             + "  while (node && hops++ < 40) {"
-            + "    if (node.nodeType === 1 && node !== document.body && node !== document.documentElement) {"
+            + "    if (node.nodeType === 1 && node !== document.body && node !== document.documentElement && node.tagName.toLowerCase() !== 'shreddit-app') {"
             + "      var tag = node.tagName.toLowerCase(), style = getComputedStyle(node), r = node.getBoundingClientRect();"
+            + "      var name = tag + ' ' + node.id + ' ' + (typeof node.className === 'string' ? node.className : '');"
             + "      if (!dialog && tag === 'dialog') dialog = node;"
-            + "      if (/^rpl-.*(sheet|dialog|modal)/.test(tag)) sheet = node;"
-            + "      if (!fixed && (style.position === 'fixed' || style.position === 'sticky')) fixed = node;"
+            + "      if (!sheet && /bottom-sheet|xpromo|^rpl-\\S*(sheet|dialog|modal)/i.test(name)) sheet = node;"
+            + "      if (style.position === 'fixed' || style.position === 'sticky') topFixed = node;"
             + "      if (r.height > 0 && r.height < innerHeight / 3 && r.bottom >= innerHeight - 4) bottom = node;"
             + "    }"
             + "    node = up(node);"
             + "  }"
-            + "  var container = sheet || dialog || fixed || bottom;"
+            + "  var root = topFixed && topFixed.getRootNode(), drawnBy = root && root.host && root.host !== document.body ? root.host : null;"
+            + "  var container = sheet || drawnBy || dialog || topFixed || bottom;"
             + "  if (!container) return;"
             + "  var buttons = all(container, 'button, [role=button]', []);"
             + "  for (var i = 0; i < buttons.length; i++) {"
             + "    if (isClose(buttons[i])) { buttons[i].click(); break; }"
             + "  }"
             + "  setTimeout(function () {"
-            + "    if (!visible(text) && !(dialog && dialog.open)) return;"
+            + "    var dimmed = topFixed && topFixed.isConnected && topFixed.getClientRects().length > 0 && visible(topFixed);"
+            + "    if (!visible(text) && !dimmed && !(dialog && dialog.open)) return;"
             + "    if (dialog && dialog.open) dialog.close();"
-            + "    (fixed || bottom || container).style.setProperty('display', 'none', 'important');"
+            + "    container.style.setProperty('display', 'none', 'important');"
             + "    if (!document.querySelector('dialog[open]')) document.body.classList.remove('rpl-scroll-lock');"
             + "  }, 400);"
             + "}"
