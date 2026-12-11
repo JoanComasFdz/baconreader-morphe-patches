@@ -49,13 +49,19 @@ public final class SubredditWikisPatch {
     private static final String WIKI_ROW_TAG = "baconreader_patches_wiki";
     private static final String ICON = "baconreader_patches_wiki";
     private static final String BRIDGE = "BaconReaderWikiLinks";
+    /**
+     * Reddit's website, where wikis are. A whole address in the code, so the e2e tests' "E2E fake Reddit" moves it to
+     * the fake Reddit, as it moves the app's own.
+     */
+    private static final String SITE = "https://www.reddit.com";
 
     /** The WebView of each open BaconReader browser, which the activity keeps in a private field. */
     private static final Map<Activity, WeakReference<WebView>> BROWSERS = new WeakHashMap<>();
 
     /**
-     * Sends taps on links that aren't to a wiki page to the bridge, before Reddit's website opens them itself.
-     * Links inside Reddit's web components are found through the event's composed path.
+     * Sends taps on links that aren't to a wiki page, on Reddit or on the page's own site, to the bridge, before
+     * Reddit's website opens them itself. Links inside Reddit's web components are found through the event's composed
+     * path.
      */
     private static final String LINK_SCRIPT = "(function () {"
             + "if (window.baconReaderWikiLinks) return; window.baconReaderWikiLinks = true;"
@@ -67,7 +73,7 @@ public final class SubredditWikisPatch {
             + "    if (!node || node.tagName !== 'A' || !node.href) continue;"
             + "    var url; try { url = new URL(node.href, location.href); } catch (e) { return; }"
             + "    if (url.protocol !== 'https:' && url.protocol !== 'http:') return;"
-            + "    if (/(^|\\.)reddit\\.com$/i.test(url.hostname)"
+            + "    if ((/(^|\\.)reddit\\.com$/i.test(url.hostname) || url.hostname === location.hostname)"
             + "        && /^\\/r\\/[^\\/]+\\/wiki(\\/|$)/i.test(url.pathname)) return;"
             + "    event.preventDefault(); event.stopImmediatePropagation();"
             + "    " + BRIDGE + ".open(url.href);"
@@ -361,9 +367,7 @@ public final class SubredditWikisPatch {
     }
 
     private static void openWiki(Context context, String subreddit) {
-        Uri wiki = new Uri.Builder()
-                .scheme("https")
-                .authority("www.reddit.com")
+        Uri wiki = Uri.parse(SITE).buildUpon()
                 .appendPath("r")
                 .appendPath(subreddit)
                 .appendPath("wiki")
@@ -383,7 +387,10 @@ public final class SubredditWikisPatch {
         if (url == null) return false;
         Uri uri = Uri.parse(url);
         String host = uri.getHost();
-        if (host == null || !(host.equals("reddit.com") || host.endsWith(".reddit.com"))) return false;
+        if (host == null) return false;
+        boolean reddit = host.equals("reddit.com") || host.endsWith(".reddit.com")
+                || host.equalsIgnoreCase(Uri.parse(SITE).getHost());
+        if (!reddit) return false;
         List<String> segments = uri.getPathSegments();
         return segments.size() >= 3 && "r".equals(segments.get(0)) && "wiki".equals(segments.get(2));
     }
