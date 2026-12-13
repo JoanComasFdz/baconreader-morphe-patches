@@ -1,3 +1,10 @@
+## [1.11.0-dev.7](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.6...v1.11.0-dev.7) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** Embed comment images: a quick swipe on an album no longer turns the post ([be83b2a](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/be83b2af6e6c571b21f39a14c5010c94f6d550a8))
+* **baconreader:** Embed comment images: keep the media of image posts in view ([6fd83fb](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/6fd83fbb299ce4efdc49ee53d36624489d0e86a9))
+
 ## [1.11.0-dev.6](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.5...v1.11.0-dev.6) (2026-12-13)
 
 ### 🐛 Bug Fixes
