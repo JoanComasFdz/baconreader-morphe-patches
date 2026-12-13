@@ -33,6 +33,8 @@ the scenarios joins the phone, starts Appium in the session and exports what the
 | `E2E_MORPHE_DESKTOP` | `/opt/patch-tools/morphe-desktop.jar` | Morphe Desktop, the patcher (`tools/morphe-desktop.sh` installs it), run with `java -jar` (JDK 21) |
 | `E2E_VIDEO_DIR` | unset | record each run there (`record.sh` sets it) |
 | `E2E_ACTION_GAP` | `0.4` | least seconds between two recorded steps |
+| `E2E_SWIPE` | `10x20` | how a run without video swipes an Imgur album in a comment: `<moves>x<ms>`, Appium's moves, or `input:<ms>`, Android's `input swipe` |
+| `E2E_SWIPE_VIDEO` | `10x20` | the same, for a run with video |
 | `E2E_APPIUM_INSTALL_HELPERS` | unset | `1`: let Appium install its helper apps (a phone just reset) |
 
 The NAS the phone is plugged into has a GitHub Actions runner that plays the scenarios next to it, where each Appium
