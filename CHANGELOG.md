@@ -1,3 +1,9 @@
+## [1.11.0-dev.5](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.4...v1.11.0-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** add Fix Open in Browser and Share, which opens and shares the page BaconReader's browser shows ([65c3271](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/65c3271dc876076decacd5efec80209dab24c40a))
+
 ## [1.11.0-dev.4](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.3...v1.11.0-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes
