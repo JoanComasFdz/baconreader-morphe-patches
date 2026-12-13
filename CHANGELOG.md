@@ -1,3 +1,18 @@
+## [1.11.0-dev.4](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.3...v1.11.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** close Reddit's "View in Reddit App" bar over a wiki ([1b162d8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/1b162d8178d4dd2ed01dcbb0b5c1d1f304d8043c))
+* **baconreader:** close Reddit's app bar as the modal sheet it is, so the wiki isn't left dimmed ([fd0dda8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/fd0dda86678e941112db5d26821a4750780a439f))
+* **baconreader:** close Reddit's app bar through the sheet component that draws it and its backdrop ([6336050](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/6336050ed8c7a4dd57cb7ace8e63ae6cf1dc8e35))
+* **baconreader:** find Reddit's app bar in its components' slots, and along the bottom of the screen ([2f5c4e7](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/2f5c4e7995507f1403528ec16290ae2e50e725ef))
+* **baconreader:** open a wiki's links to other sites as from a comment, so Open in Browser opens them ([774d96b](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/774d96b1899a940335b8daf68f2305264519bee6))
+
+### ✨ New Features
+
+* **baconreader:** add Find in page to Subreddit wikis, which finds a text in a wiki page ([3954d08](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/3954d08e88dc077905e39da234fa77f08ecfec02))
+* **baconreader:** add Subreddit wikis, which opens a subreddit's wiki from its sidebar and the post list's menu ([d12a662](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/d12a6624a29cb3ff1c44d0d6f07bf8359b91d92f))
+
 ## [1.11.0-dev.3](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-01)
 
 ### 🐛 Bug Fixes
