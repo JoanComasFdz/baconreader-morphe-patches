@@ -19,9 +19,15 @@ public sealed class MorpheAddSource(AndroidDriver driver)
     private const string OpenInMorphe =
         "[...document.querySelectorAll('a, button')].find(e => e.textContent.includes('Open in Morphe') && e.getBoundingClientRect().width > 0)";
 
-    /// <summary>Waits until the page asks to add the source.</summary>
+    /// <summary>
+    /// Waits until the page asks to add the source, with its "Open in Morphe" laid out: the page shows its text before its
+    /// button has a size.
+    /// </summary>
     public Task WaitUntilShownAsync() =>
-        Waiting.UntilAsync(() => ChromeDevTools.ShowsText(Question), TimeSpan.FromSeconds(30), "morphe.software's \"Do you want to add this patch source to Morphe?\"");
+        Waiting.UntilAsync(
+            () => ChromeDevTools.ShowsText(Question) && ChromeDevTools.CenterOnScreen(driver, OpenInMorphe) is not null,
+            TimeSpan.FromSeconds(30),
+            "morphe.software's \"Do you want to add this patch source to Morphe?\"");
 
     /// <summary>Taps "Open in Morphe".</summary>
     public Task ClickOpenInMorpheAsync() =>
