@@ -198,6 +198,15 @@ public final class PostMediaPatch {
         }
     }
 
+    /**
+     * Injected before each return of RedditVideo.getUrl(): the URL the app plays a Reddit video by, its DASH playlist,
+     * "&amp;" unescaped, else the app's own choice (its HLS playlist). Reddit now encodes new videos only as CMAF files
+     * with a DASH playlist: the HLS playlist their post still names answers 403.
+     */
+    public static String redditVideoUrl(String dashUrl, String appUrl) {
+        return dashUrl == null || dashUrl.isEmpty() ? appUrl : unescape(dashUrl);
+    }
+
     /** Injected at the start of PostMediaHandler.displayVideo: the URL the video player plays, for the details. */
     public static void onPlayVideo(Object handler, String url) {
         LoadingOverlay overlay = OVERLAYS.get(handler);
