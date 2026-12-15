@@ -82,6 +82,16 @@ In the Comments section:
 | Comments to load: 200 to 500, with a number box and a slider | `revanced_baconreader_comment_limit` | `500` |
 | Auto-load "load more comments": "Off", "1 reply", "Up to 2 replies" … "Up to 5 replies" | `revanced_baconreader_auto_load_more_comments` | Up to 2 replies (`2`) |
 
+### Clearer quotes settings
+
+In the Comments section, first:
+
+| Setting | Key | Default |
+|---|---|---|
+| Quote line color: "Theme: user names", "Theme: upvotes", "Theme: downvotes", "Theme: text", then Account colors' 12 colors | `revanced_baconreader_quote_line_color` | Theme: user names (`user_names`) |
+
+"Quote line color" is a custom preference, `QuoteLineColorPreference`, that opens the colors as circles, as Account colors does, and shows the name of the one picked. Its values are `user_names`, `upvotes`, `downvotes`, `text`, then `red` … `brown`. The theme's colors are read from BaconReader's `ThemeHelper` for the theme in use (`linkColor`, `upvoteColor`, `downvoteColor`; "Theme: text" draws the line in the quote's own text color, and its circle in `textColor`).
+
 ### Show user avatars settings
 
 In the Comments section:
