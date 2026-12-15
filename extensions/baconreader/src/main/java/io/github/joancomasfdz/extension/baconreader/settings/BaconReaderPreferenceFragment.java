@@ -86,6 +86,10 @@ public class BaconReaderPreferenceFragment extends PreferenceFragment {
             }
 
             PreferenceCategory comments = category(screen, "revanced_settings_baconreader_screen_3_comments_title");
+            if (IncludedPatches.clearerQuotes()) {
+                addCustomPreference(context, comments,
+                        "io.github.joancomasfdz.extension.baconreader.quotes.QuoteLineColorPreference");
+            }
             if (IncludedPatches.loadMoreComments()) {
                 addCustomPreference(context, comments,
                         "io.github.joancomasfdz.extension.baconreader.comments.CommentLimitPreference");

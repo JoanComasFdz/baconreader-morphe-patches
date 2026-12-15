@@ -62,6 +62,10 @@ public class Settings extends BaseSettings {
     // Reddit chat: chat messages Reddit also sends to the inbox are kept apart from it.
     public static final BooleanSetting CHECK_CHAT_MESSAGES = new BooleanSetting("revanced_baconreader_check_chat_messages", TRUE);
 
+    // Clearer quotes: the line's color, the theme's (user_names, upvotes, downvotes, text) or one of
+    // Account colors' (red ... brown). Its row in the settings is QuoteLineColorPreference.
+    public static final StringSetting QUOTE_LINE_COLOR = new StringSetting("revanced_baconreader_quote_line_color", "user_names");
+
     // Account colors.
     public static final BooleanSetting ACCOUNT_COLORS = new BooleanSetting("revanced_baconreader_account_colors", TRUE);
 }

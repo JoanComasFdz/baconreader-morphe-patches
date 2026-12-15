@@ -44,6 +44,10 @@ public final class IncludedPatches {
         return false;
     }
 
+    public static boolean clearerQuotes() {
+        return false;
+    }
+
     public static boolean accountColors() {
         return false;
     }

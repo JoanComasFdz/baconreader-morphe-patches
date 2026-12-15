@@ -101,6 +101,11 @@
     <string name="revanced_baconreader_user_avatar_background_title">Avatar background</string>
     <string name="revanced_baconreader_user_avatar_background_summary_on">A faint disc behind avatars, as on Reddit\'s website</string>
     <string name="revanced_baconreader_user_avatar_background_summary_off">Only the avatar image</string>
+    <string name="revanced_baconreader_quote_line_color_title">Quote line color</string>
+    <string name="revanced_baconreader_quote_line_color_user_names">Theme: user names</string>
+    <string name="revanced_baconreader_quote_line_color_upvotes">Theme: upvotes</string>
+    <string name="revanced_baconreader_quote_line_color_downvotes">Theme: downvotes</string>
+    <string name="revanced_baconreader_quote_line_color_text">Theme: text</string>
     <string name="revanced_baconreader_user_avatars_error">Could not load user avatars: %s</string>
     <string name="revanced_flair_filter_button">Flair</string>
     <string name="revanced_flair_filter_content_description">Flair filter</string>
