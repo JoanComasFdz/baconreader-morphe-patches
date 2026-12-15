@@ -56,6 +56,20 @@ In the Links section:
 
 Sites go one per line, and include their subdomains.
 
+### Imgur proxy settings
+
+In the Images and videos section:
+
+| Setting | Key | Default |
+|---|---|---|
+| Imgur proxy: Off, DuckDuckGo or Custom | `revanced_baconreader_imgur_proxy` | Off (`0`). DuckDuckGo is `1`, Custom `2` |
+| Custom proxy URL | `revanced_baconreader_imgur_proxy_custom_url` | Empty |
+
+Only i.imgur.com's URLs change, so a URL that already goes through the proxy is left as is. The patch redirects the
+connections Glide, "Save", BaconReader's older image cache and its OkHttp retry after a failed Glide load open; the
+patches' own image downloads ask `ImgurProxyPatch` themselves. ExoPlayer, which plays Imgur's MP4 and GIFV videos, and
+Imgur's API are left alone.
+
 ### Prompt to open Reddit links settings
 
 In the Links section:

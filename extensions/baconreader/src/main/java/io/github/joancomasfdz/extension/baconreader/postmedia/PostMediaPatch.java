@@ -39,6 +39,7 @@ import java.util.concurrent.Executors;
 import app.morphe.extension.shared.Logger;
 import io.github.joancomasfdz.extension.baconreader.DownloadProgress;
 import io.github.joancomasfdz.extension.baconreader.GlideUtils;
+import io.github.joancomasfdz.extension.baconreader.ImgurProxyPatch;
 import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
 import io.github.joancomasfdz.extension.baconreader.settings.Settings;
 
@@ -717,7 +718,7 @@ public final class PostMediaPatch {
     private static long contentLength(String url) {
         HttpURLConnection connection = null;
         try {
-            connection = (HttpURLConnection) new URL(url).openConnection();
+            connection = (HttpURLConnection) new URL(ImgurProxyPatch.url(url)).openConnection();
             connection.setRequestMethod("HEAD");
             connection.setConnectTimeout(10000);
             connection.setReadTimeout(10000);

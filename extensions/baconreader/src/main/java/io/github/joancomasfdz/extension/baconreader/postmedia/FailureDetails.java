@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
+import io.github.joancomasfdz.extension.baconreader.ImgurProxyPatch;
 import io.github.joancomasfdz.extension.baconreader.errors.ErrorDialog;
 
 /**
@@ -88,7 +89,7 @@ final class FailureDetails {
     static CheckedAgain checkAgain(String url) {
         HttpURLConnection connection = null;
         try {
-            connection = (HttpURLConnection) new URL(url).openConnection();
+            connection = (HttpURLConnection) new URL(ImgurProxyPatch.url(url)).openConnection();
             connection.setConnectTimeout(CHECK_TIMEOUT_MS);
             connection.setReadTimeout(CHECK_TIMEOUT_MS);
             int status = connection.getResponseCode();

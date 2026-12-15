@@ -151,7 +151,7 @@ public final class ImageDownloader {
     }
 
     private static void fetch(String url, File file, final Listener listener) throws Exception {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        HttpURLConnection connection = (HttpURLConnection) new URL(ImgurProxyPatch.url(url)).openConnection();
         File partial = new File(file.getPath() + ".part");
         try {
             connection.setConnectTimeout(TIMEOUT_MS);
