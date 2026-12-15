@@ -1,3 +1,9 @@
+## [1.12.0-dev.3](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.2...v1.12.0-dev.3) (2026-12-15)
+
+### ✨ New Features
+
+* add Clearer quotes, a thicker quote line set apart from the text, in a color picked from circles ([05b4f5c](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/05b4f5c4b68388d4990126c922e6de5f5167427e))
+
 ## [1.12.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-15)
 
 ### 🐛 Bug Fixes
