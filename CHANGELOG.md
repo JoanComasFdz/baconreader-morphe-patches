@@ -1,3 +1,11 @@
+## [1.12.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0...v1.12.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **baconreader:** ask the server again when a long image fails, since Glide tells its target no error ([fdfa4fc](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/fdfa4fc892c85f2018d3bb5817b65a0d83cd7a41))
+* **baconreader:** describe a gallery image that failed to load on its view, as post media is ([68dd975](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/68dd9759754a220364155865fe4f909ea45c0432))
+* **baconreader:** show why post media failed to load in Improve post media loading ([633b680](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/633b680a58a1721e93acad203335d661e5d53501))
+
 ## [1.11.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-13)
 
 ### 🐛 Bug Fixes
