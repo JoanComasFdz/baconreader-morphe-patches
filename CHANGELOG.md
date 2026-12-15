@@ -1,3 +1,17 @@
+## [1.12.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** add Save RedGIFs videos, which saves a RedGIFs post's video to the device ([da147e8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/da147e8175273d9089fedf1e3aeab8c42983af33))
+
+### ✨ New Features
+
+* add Clearer quotes, a thicker quote line set apart from the text, in a color picked from circles ([05b4f5c](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/05b4f5c4b68388d4990126c922e6de5f5167427e))
+* **baconreader:** add Imgur proxy, which loads Imgur's images through a proxy where Imgur is blocked ([a3e677c](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/a3e677c78245e4e71616aaed1b58e8a1bb0f0021))
+* **baconreader:** ask the server again when a long image fails, since Glide tells its target no error ([fdfa4fc](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/fdfa4fc892c85f2018d3bb5817b65a0d83cd7a41))
+* **baconreader:** describe a gallery image that failed to load on its view, as post media is ([68dd975](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/68dd9759754a220364155865fe4f909ea45c0432))
+* **baconreader:** show why post media failed to load in Improve post media loading ([633b680](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/633b680a58a1721e93acad203335d661e5d53501))
+
 ## [1.12.0-dev.4](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.3...v1.12.0-dev.4) (2026-12-15)
 
 ### ✨ New Features
