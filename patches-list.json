@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0-dev.1",
+  "version": "1.12.0-dev.2",
   "patches": [
     {
       "name": "Account colors",
@@ -1310,6 +1310,51 @@
     {
       "name": "Remove awards",
       "description": "Removes the award icons, \"Give Award\" and \"View Award Details\". Reddit's API no longer reports awards, and giving them used Reddit's discontinued coins.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.onelouder.baconreader",
+          "name": "BaconReader",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.onelouder.baconreader.premium",
+          "name": "BaconReader Premium",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Save RedGIFs videos",
+      "description": "Adds \"Save to Device\" to RedGIFs videos, which BaconReader only saved to the Reddit profile, and saves their HD video under RedGIFs' own name.",
       "default": true,
       "category": null,
       "compatiblePackages": [

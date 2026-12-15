@@ -1,3 +1,9 @@
+## [1.12.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **baconreader:** add Save RedGIFs videos, which saves a RedGIFs post's video to the device ([da147e8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/da147e8175273d9089fedf1e3aeab8c42983af33))
+
 ## [1.12.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0...v1.12.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
