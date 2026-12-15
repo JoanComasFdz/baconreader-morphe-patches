@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0-dev.3",
+  "version": "1.12.0-dev.4",
   "patches": [
     {
       "name": "Account colors",
@@ -905,6 +905,51 @@
     {
       "name": "Hide formatted spoilers",
       "description": "Hides spoilers (>!...!<) that contain formatting, links or code behind the spoiler box, instead of showing them in plain sight.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.onelouder.baconreader",
+          "name": "BaconReader",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.onelouder.baconreader.premium",
+          "name": "BaconReader Premium",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Imgur proxy",
+      "description": "Adds a setting to load Imgur's images through a proxy, such as DuckDuckGo's, where Imgur is blocked.",
       "default": true,
       "category": null,
       "compatiblePackages": [

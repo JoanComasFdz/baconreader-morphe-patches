@@ -1,3 +1,9 @@
+## [1.12.0-dev.4](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.3...v1.12.0-dev.4) (2026-12-15)
+
+### ✨ New Features
+
+* **baconreader:** add Imgur proxy, which loads Imgur's images through a proxy where Imgur is blocked ([a3e677c](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/a3e677c78245e4e71616aaed1b58e8a1bb0f0021))
+
 ## [1.12.0-dev.3](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0-dev.2...v1.12.0-dev.3) (2026-12-15)
 
 ### ✨ New Features
