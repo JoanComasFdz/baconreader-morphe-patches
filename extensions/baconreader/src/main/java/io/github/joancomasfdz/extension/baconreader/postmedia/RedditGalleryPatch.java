@@ -126,7 +126,7 @@ public final class RedditGalleryPatch {
                 }
 
                 @Override
-                public void onFailed() {
+                public void onFailed(Throwable error) {
                     if (!url.equals(SHOWN.get(viewer))) return;
                     progress.stop();
                     show(viewer, imageView, null, url, preview);
@@ -158,7 +158,7 @@ public final class RedditGalleryPatch {
             }
 
             @Override
-            public void onFailed() {
+            public void onFailed(Throwable error) {
                 showImage(viewer);
                 DownloadProgress progress = PROGRESS.get(viewer);
                 if (progress != null) progress.fail();
