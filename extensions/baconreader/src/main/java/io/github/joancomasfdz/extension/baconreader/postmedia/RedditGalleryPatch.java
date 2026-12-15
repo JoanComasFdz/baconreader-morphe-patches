@@ -4,6 +4,8 @@
 
 package io.github.joancomasfdz.extension.baconreader.postmedia;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.view.Gravity;
 import android.view.GestureDetector;
@@ -119,6 +121,9 @@ public final class RedditGalleryPatch {
             failure.details.clear();
             View button = DETAILS_BUTTONS.get(viewer);
             if (button != null) button.setVisibility(View.GONE);
+            if (str("revanced_post_media_loading_failed").equals(String.valueOf(flipper.getContentDescription()))) {
+                flipper.setContentDescription(null);
+            }
 
             // Long press saves the image, as in the original method.
             call(viewer, "handleCurrentItemSaving", new Class<?>[]{String.class}, url);
@@ -188,6 +193,8 @@ public final class RedditGalleryPatch {
                 GalleryFailure failure = FAILURES.get(viewer);
                 if (!url.equals(SHOWN.get(viewer)) || failure == null) return;
                 failure.details.add("Gallery image load (Glide)", file != null ? file.getPath() : url, error);
+                // The red bar isn't in the screen's tree, as for post media: the image's view tells it.
+                flipper.setContentDescription(str("revanced_post_media_loading_failed"));
                 showDetailsButton(viewer, flipper, failure);
             }
         };
