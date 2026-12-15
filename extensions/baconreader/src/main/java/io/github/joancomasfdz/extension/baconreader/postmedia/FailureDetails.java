@@ -14,6 +14,8 @@ import android.net.NetworkInfo;
 import android.util.TypedValue;
 import android.widget.TextView;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +32,7 @@ final class FailureDetails {
     private static final int MAX_FAILURES = 10;
     /** Causes of a cause: ExoPlayer and OkHttp nest them a few levels deep. */
     private static final int MAX_CAUSES = 8;
+    private static final int CHECK_TIMEOUT_MS = 10000;
 
     private final List<String> failures = new ArrayList<>();
 
@@ -68,6 +71,34 @@ final class FailureDetails {
         text.append("\nNetwork: ").append(network(context)).append('\n');
         text.append(ErrorDialog.environment());
         return text.toString();
+    }
+
+    /** What the server answered when asked again for a URL: its status, or the error of the request. */
+    static final class CheckedAgain {
+        final String answer;
+        final Throwable error;
+
+        CheckedAgain(String answer, Throwable error) {
+            this.answer = answer;
+            this.error = error;
+        }
+    }
+
+    /** Asks the server for {@code url} again and keeps only its status. Blocks. */
+    static CheckedAgain checkAgain(String url) {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setConnectTimeout(CHECK_TIMEOUT_MS);
+            connection.setReadTimeout(CHECK_TIMEOUT_MS);
+            int status = connection.getResponseCode();
+            String reason = connection.getResponseMessage();
+            return new CheckedAgain(("HTTP " + status + " " + (reason == null ? "" : reason)).trim(), null);
+        } catch (Exception ex) {
+            return new CheckedAgain(null, ex);
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
     }
 
     /** The error and its causes, a line each, with what ExoPlayer keeps of the request that failed. */

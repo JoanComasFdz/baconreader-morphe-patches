@@ -212,8 +212,15 @@ public final class PostMediaPatch {
         try {
             final LoadingOverlay overlay = overlayOf(target);
             if (overlay == null) return;
-            // Glide's target is told no error.
-            overlay.flipper.post(() -> overlay.fail("Long image load (Glide)", overlay.resolvedUrl(), null, null));
+            final String url = overlay.resolvedUrl();
+            overlay.flipper.post(() -> overlay.fail("Long image load (Glide)", url, null, null));
+            // Glide's target is told no error: what the server answers when asked again tells why.
+            if (url != null) {
+                SIZE_LOOKUP.execute(() -> {
+                    FailureDetails.CheckedAgain check = FailureDetails.checkAgain(url);
+                    overlay.flipper.post(() -> overlay.details.add("Checked again", url, check.error, check.answer));
+                });
+            }
         } catch (Exception ex) {
             Logger.printInfo(() -> "onLargeImageFailed failed", ex);
         }
