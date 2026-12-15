@@ -1,3 +1,9 @@
+## [1.12.1-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.0...v1.12.1-dev.1) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: make "Long press to download" turn off the galleries' long press, and a slow pinch no long press ([1271dab](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/1271dab88f4fe82653297c5877eba0d05a48d1cf))
+
 ## [1.12.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-15)
 
 ### 🐛 Bug Fixes
