@@ -207,6 +207,37 @@ public final class PostMediaPatch {
         return dashUrl == null || dashUrl.isEmpty() ? appUrl : unescape(dashUrl);
     }
 
+    /** The content type BaconReader's image cache gives a DASH playlist. */
+    private static final String DASH_CONTENT_TYPE = "application/dash xml";
+
+    /**
+     * Injected at the start of PostMediaHandler.loadToCache: whether a Reddit video's DASH playlist goes to the video
+     * player at once. BaconReader sends a video's HLS playlist to the player, but downloads a DASH one first, and shows
+     * the post's web page when that fails. Like the HLS one, the DASH playlist goes to the loader's listener as
+     * resolved, with the type BaconReader gives DASH: the player plays it, and a failure shows on the bar and in the
+     * details.
+     */
+    public static boolean playsDashPlaylist(Object handler, String url) {
+        try {
+            LoadingOverlay overlay = handler == null ? null : OVERLAYS.get(handler);
+            if (overlay == null || overlay.link == null || url == null) return false;
+            if (!(Boolean) call(overlay.link, "isRedditVideo") || !isDashPlaylist(url)) return false;
+            Object listener = get(handler, "cacheListener");
+            if (listener == null) return false;
+            listener.getClass()
+                    .getMethod("onResolved", String.class, String.class, android.graphics.Bitmap.class)
+                    .invoke(listener, url, DASH_CONTENT_TYPE, null);
+            return true;
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "playsDashPlaylist failed", ex);
+            return false;
+        }
+    }
+
+    private static boolean isDashPlaylist(String url) {
+        return url.replaceFirst("[?#].*$", "").toLowerCase(Locale.ROOT).endsWith(".mpd");
+    }
+
     /** Injected at the start of PostMediaHandler.displayVideo: the URL the video player plays, for the details. */
     public static void onPlayVideo(Object handler, String url) {
         LoadingOverlay overlay = OVERLAYS.get(handler);

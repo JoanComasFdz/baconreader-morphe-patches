@@ -36,6 +36,14 @@ internal object RedditVideoGetUrlFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
+/** Downloads media with the app's cache loader, then hands it to the loader's listener. */
+internal object LoadToCacheFingerprint : Fingerprint(
+    definingClass = POST_MEDIA_HANDLER_CLASS_DESCRIPTOR,
+    name = "loadToCache",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+)
+
 /** loadGifContent's Glide listener: when Glide could not load the image, it downloads it with OkHttp. */
 internal object GlideListenerLoadFailedFingerprint : Fingerprint(
     definingClass = "Lcom/onelouder/baconreader/PostMediaHandler\$4;",

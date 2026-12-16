@@ -134,6 +134,21 @@ val improvePostMediaLoadingPatch = bytecodePatch(
             )
         }
 
+        // BaconReader downloads a DASH playlist before playing it, unlike an HLS one, and shows the post's web page
+        // when that fails: a Reddit video's goes to the player at once.
+        LoadToCacheFingerprint.method.apply {
+            addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS_DESCRIPTOR->playsDashPlaylist(Ljava/lang/Object;Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :original
+                    return-void
+                """,
+                ExternalLabel("original", getInstruction(0)),
+            )
+        }
+
         // Download progress of the cache loader.
         OnReceivedDataFingerprint.method.addInstruction(
             0,
