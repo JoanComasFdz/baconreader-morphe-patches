@@ -231,7 +231,7 @@ public sealed class Explorer : BaseE2E
                 case "link post with preview": Reddit.HasALinkPostWithAPreviewAndNoThumbnail(command.Argument(1), command.Argument(0)); break;
                 case "nsfw image post": Reddit.HasAnNsfwImagePost(command.Argument(1), command.Argument(0)); break;
                 case "spoiler image post": Reddit.HasASpoilerImagePost(command.Argument(1), command.Argument(0)); break;
-                case "blocked user": World.Accounts.Single(account => account.Name == TestAccount.UserName).Blocked.Add(command.Argument(0)); break;
+                case "blocked user": Reddit.TheTestAccountHasBlocked(command.Argument(0)); break;
                 case "gallery post": Reddit.HasAGalleryPostOf(command.Argument(1), command.Argument(0), int.Parse(command.Argument(2), CultureInfo.InvariantCulture)); break;
                 case "crosspost": Reddit.HasACrosspostOf(command.Argument(1), command.Argument(0), command.Argument(2)); break;
                 case "link post to video": Reddit.HasALinkPostLinkingToTheVideoOf(command.Argument(1), command.Argument(0), command.Argument(2)); break;
