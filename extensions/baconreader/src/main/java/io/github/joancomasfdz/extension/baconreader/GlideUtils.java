@@ -8,6 +8,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -52,6 +54,7 @@ public final class GlideUtils {
 
     /** The last request of each view, so a retry does not replace what the view shows now. */
     private static final Map<ImageView, Object> LATEST = new WeakHashMap<>();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private GlideUtils() {
     }
@@ -186,7 +189,8 @@ public final class GlideUtils {
     /**
      * Loads a request the app built into the view, trying again when it fails.
      *
-     * @param onFailed Run when the last attempt fails, or null.
+     * @param onFailed Run when the last attempt fails, after Glide's callback returns, if the request is still
+     *                 current, or null.
      */
     public static void intoWithRetry(Object requestBuilder, ImageView imageView, Runnable onFailed) {
         intoWithRetry(requestBuilder, imageView, new Object(), 1, onFailed);
@@ -205,7 +209,12 @@ public final class GlideUtils {
                 public void onFailed(boolean retry, Throwable error) {
                     if (LATEST.get(imageView) != request) return;
                     if (!retry || attempt >= MAX_ATTEMPTS) {
-                        if (onFailed != null) onFailed.run();
+                        if (onFailed != null) {
+                            // Glide forbids clearing or starting loads in its listener.
+                            MAIN.post(() -> {
+                                if (LATEST.get(imageView) == request && !isClosed(imageView)) onFailed.run();
+                            });
+                        }
                         return;
                     }
                     imageView.postDelayed(() -> {
