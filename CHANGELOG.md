@@ -1,3 +1,9 @@
+## [1.13.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: run an image load's failure callback after Glide's listener returns ([ec26e76](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/ec26e7681ea30661b06cd5ace40d59adfe4c4ea8))
+
 ## [1.13.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.3-dev.1...v1.13.0-dev.1) (2026-12-18)
 
 ### 🐛 Bug Fixes
