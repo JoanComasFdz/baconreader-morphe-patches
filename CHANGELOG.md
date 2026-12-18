@@ -1,3 +1,12 @@
+## [1.13.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.2...v1.13.0) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: clear the inbox envelope of unread messages past the inbox's first page ([6e17dd5](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/6e17dd5c0e399bb2e97c913ec1d3475123ca16c8))
+* BaconReader and BaconReader Premium: prevent a crash when a list thumbnail fails ([7eeeb91](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/7eeeb917ac275d4ab38450fc779f2283f09cd683))
+* BaconReader and BaconReader Premium: run an image load's failure callback after Glide's listener returns ([ec26e76](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/ec26e7681ea30661b06cd5ace40d59adfe4c4ea8))
+* BaconReader and BaconReader Premium: tell the inbox's first page by its list, not by loadReplace ([4001d0e](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/4001d0eeeeda36a74812768028ea658ccf21254f))
+
 ## [1.13.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
