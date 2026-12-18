@@ -30,7 +30,11 @@ public final class GlideUtils {
     public interface LoadCallback {
         void onReady();
 
-        /** @param error Why the last attempt failed, or null when Glide does not tell. */
+        /**
+         * Runs after Glide's callback returns, so it can load another image.
+         *
+         * @param error Why the last attempt failed, or null when Glide does not tell.
+         */
         void onFailed(Throwable error);
     }
 
@@ -173,7 +177,8 @@ public final class GlideUtils {
                     }, RETRY_DELAY_MS * attempt);
                     return;
                 }
-                if (callback != null) callback.onFailed(error);
+                // Glide forbids clearing or starting loads in its listener, and a callback can load another image.
+                if (callback != null) MAIN.post(() -> callback.onFailed(error));
             }
         });
         requestBuilder.getClass().getMethod("into", ImageView.class).invoke(requestBuilder, imageView);
