@@ -1,3 +1,9 @@
+## [1.12.3-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.2...v1.12.3-dev.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: prevent a crash when a list thumbnail fails ([7eeeb91](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/7eeeb917ac275d4ab38450fc779f2283f09cd683))
+
 ## [1.12.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.1...v1.12.2) (2026-12-17)
 
 ### 🐛 Bug Fixes
