@@ -26,21 +26,17 @@ internal object InboxMenuFingerprint : Fingerprint(
     ),
 )
 
-/** Reloads the inbox's tab from its first page: on opening it, on a tab change and on Refresh. */
-internal object InboxLoadReplaceFingerprint : Fingerprint(
-    definingClass = "Lcom/onelouder/baconreader/adapters/InboxAdapter;",
-    name = "loadReplace",
-    returnType = "V",
-    parameters = listOf(),
-)
-
-/** A page of the inbox's "All" tab sets the envelope: MessageManager.receiveInbox(page, true). */
+/**
+ * A page of the inbox arrives: items.addAll(page), into the list the inbox empties on each new load (opening it, a tab
+ * change, Refresh); then, on the "All" tab, MessageManager.receiveInbox(page, true) sets the envelope.
+ */
 internal object InboxReceiveFingerprint : Fingerprint(
     definingClass = "Lcom/onelouder/baconreader/adapters/InboxAdapter\$1;",
     name = "onComplete",
     returnType = "V",
     parameters = listOf("Lcom/onelouder/baconreader/reddit/Listing;"),
     filters = listOf(
+        methodCall(definingClass = "Ljava/util/List;", name = "addAll"),
         methodCall(definingClass = "Lcom/onelouder/baconreader/data/MessageManager;", name = "receiveInbox"),
     ),
 )

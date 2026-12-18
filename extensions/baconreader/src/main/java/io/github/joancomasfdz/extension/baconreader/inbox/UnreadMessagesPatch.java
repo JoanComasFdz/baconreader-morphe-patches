@@ -44,8 +44,8 @@ public final class UnreadMessagesPatch {
     /** The most messages Reddit sends in one page. */
     private static final int MAX_LIMIT = 100;
 
-    /** True from the inbox's reload until its first page arrives. */
-    private static boolean firstPagePending;
+    /** True while the page the inbox just got is its first. */
+    private static boolean firstPage;
 
     private UnreadMessagesPatch() {
     }
@@ -89,9 +89,12 @@ public final class UnreadMessagesPatch {
         }
     }
 
-    /** Injected at the start of InboxAdapter.loadReplace: the next page is the inbox's first. */
-    public static void onInboxReload() {
-        firstPagePending = true;
+    /**
+     * Injected before the inbox adds a page to its list, which it empties on each new load (opening it, a tab change,
+     * Refresh): an empty list gets the first page.
+     */
+    public static void onInboxPage(List<?> items) {
+        firstPage = items == null || items.isEmpty();
     }
 
     /**
@@ -99,8 +102,8 @@ public final class UnreadMessagesPatch {
      * page sets the envelope, then the unread messages it doesn't hold are marked as read.
      */
     public static void receiveInbox(List<?> page, boolean open) {
-        if (!firstPagePending) return;
-        firstPagePending = false;
+        if (!firstPage) return;
+        firstPage = false;
         try {
             Class.forName("com.onelouder.baconreader.data.MessageManager")
                     .getMethod("receiveInbox", List.class, boolean.class).invoke(null, page, open);

@@ -40,17 +40,20 @@ val fixUnreadMessagesPatch = bytecodePatch(
 
         // The envelope followed every page of the inbox, so a page with no unread message turned it back to normal,
         // and an unread message past the first page kept it orange with nothing to mark as read.
-        InboxLoadReplaceFingerprint.method.addInstruction(
-            0,
-            "invoke-static { }, $EXTENSION_CLASS_DESCRIPTOR->onInboxReload()V",
-        )
         InboxReceiveFingerprint.let {
-            val index = it.instructionMatches[0].index
-            val call = it.method.getInstruction<FiveRegisterInstruction>(index)
+            // The later instruction first, so the earlier one's index still holds.
+            val receiveIndex = it.instructionMatches[1].index
+            val receive = it.method.getInstruction<FiveRegisterInstruction>(receiveIndex)
             it.method.replaceInstruction(
-                index,
-                "invoke-static { v${call.registerC}, v${call.registerD} }, $EXTENSION_CLASS_DESCRIPTOR->" +
+                receiveIndex,
+                "invoke-static { v${receive.registerC}, v${receive.registerD} }, $EXTENSION_CLASS_DESCRIPTOR->" +
                     "receiveInbox(Ljava/util/List;Z)V",
+            )
+            val addAllIndex = it.instructionMatches[0].index
+            val items = it.method.getInstruction<FiveRegisterInstruction>(addAllIndex).registerC
+            it.method.addInstruction(
+                addAllIndex,
+                "invoke-static { v$items }, $EXTENSION_CLASS_DESCRIPTOR->onInboxPage(Ljava/util/List;)V",
             )
         }
 
