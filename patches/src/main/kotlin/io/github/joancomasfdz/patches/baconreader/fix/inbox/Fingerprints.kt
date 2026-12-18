@@ -25,3 +25,22 @@ internal object InboxMenuFingerprint : Fingerprint(
         methodCall(name = "setAdapter", location = MatchAfterWithin(6)),
     ),
 )
+
+/** Reloads the inbox's tab from its first page: on opening it, on a tab change and on Refresh. */
+internal object InboxLoadReplaceFingerprint : Fingerprint(
+    definingClass = "Lcom/onelouder/baconreader/adapters/InboxAdapter;",
+    name = "loadReplace",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+/** A page of the inbox's "All" tab sets the envelope: MessageManager.receiveInbox(page, true). */
+internal object InboxReceiveFingerprint : Fingerprint(
+    definingClass = "Lcom/onelouder/baconreader/adapters/InboxAdapter\$1;",
+    name = "onComplete",
+    returnType = "V",
+    parameters = listOf("Lcom/onelouder/baconreader/reddit/Listing;"),
+    filters = listOf(
+        methodCall(definingClass = "Lcom/onelouder/baconreader/data/MessageManager;", name = "receiveInbox"),
+    ),
+)
