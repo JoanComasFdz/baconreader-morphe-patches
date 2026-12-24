@@ -1,3 +1,9 @@
+## [1.14.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0...v1.14.0-dev.1) (2026-12-24)
+
+### ✨ New Features
+
+* BaconReader and BaconReader Premium: add Christmas theme, a Santa hat and snow on the toolbars and Santa's sleigh crossing the screen, from December 1 to January 6 ([3af4bf8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/3af4bf8e6bb865281d1213910828b3135f40a164))
+
 ## [1.13.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.12.2...v1.13.0) (2026-12-18)
 
 ### 🐛 Bug Fixes
