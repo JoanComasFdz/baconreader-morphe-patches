@@ -318,6 +318,7 @@ public final class SettingsBackupPatch {
     static {
         CHOICES.put(Settings.USER_AVATAR_SIZE, 4);
         CHOICES.put(Settings.AUTO_LOAD_MORE_COMMENTS, 6);
+        CHOICES.put(Settings.CHRISTMAS_THEME, 3);
     }
 
     /** The settings of the applied patches, as the settings screen shows them. */
@@ -325,6 +326,9 @@ public final class SettingsBackupPatch {
         List<Setting<?>> settings = new ArrayList<>();
         if (IncludedPatches.accountColors()) {
             settings.add(Settings.ACCOUNT_COLORS);
+        }
+        if (IncludedPatches.christmasTheme()) {
+            settings.add(Settings.CHRISTMAS_THEME);
         }
         if (IncludedPatches.userAvatars()) {
             Collections.addAll(settings, Settings.USER_AVATARS, Settings.USER_AVATAR_SIZE, Settings.USER_AVATAR_BACKGROUND);
