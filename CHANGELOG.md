@@ -1,3 +1,9 @@
+## [1.14.0-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.0-dev.1...v1.14.0-dev.2) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: "Export settings" now includes the Imgur proxy settings and the quote line color, and "Import settings" restores them, also from a file exported with the Reseam patches ([46ac8fb](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/46ac8fbf3c251b0197df49c8b5cae1eb3e550425))
+
 ## [1.14.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0...v1.14.0-dev.1) (2026-12-24)
 
 ### ✨ New Features
