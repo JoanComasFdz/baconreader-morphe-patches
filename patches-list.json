@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.1-dev.2",
+  "version": "1.15.0-dev.1",
   "patches": [
     {
       "name": "Account colors",
@@ -1220,6 +1220,51 @@
     {
       "name": "Markdown editor",
       "description": "Makes the text box of comments, replies, edits, messages and text posts as big as possible, adds a bar with Reddit's formats and a character counter above it, and shows the formatting while typing.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.onelouder.baconreader",
+          "name": "BaconReader",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.onelouder.baconreader.premium",
+          "name": "BaconReader Premium",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F26522",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Open subreddit from sidebar",
+      "description": "Adds an \"Open subreddit\" button to a subreddit's sidebar, which a search for a subreddit shows too, to open its posts in BaconReader.",
       "default": true,
       "category": null,
       "compatiblePackages": [

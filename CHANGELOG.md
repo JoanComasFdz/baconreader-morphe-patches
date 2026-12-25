@@ -1,3 +1,9 @@
+## [1.15.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.1-dev.2...v1.15.0-dev.1) (2026-12-25)
+
+### ✨ New Features
+
+* BaconReader and BaconReader Premium: add Open subreddit from sidebar, a button that opens the posts of a subreddit you searched for ([af25d0b](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/af25d0b2c080b9038320af2aeb78a7f02caeb311))
+
 ## [1.14.1-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.1-dev.1...v1.14.1-dev.2) (2026-12-25)
 
 ### 🐛 Bug Fixes

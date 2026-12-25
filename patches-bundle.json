@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T20:11:57",
-  "description": "## [1.14.1-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.1-dev.1...v1.14.1-dev.2) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* BaconReader and BaconReader Premium: say why an NSFW subreddit is hidden instead of showing only \"Go to Reddit to view mature content\" ([eeb93b9](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/eeb93b9e6cbb8e87ecd026d1e4a1c576b5f7803c))",
-  "download_url": "https://github.com/JoanComasFdz/baconreader-morphe-patches/releases/download/v1.14.1-dev.2/patches-1.14.1-dev.2.mpp",
+  "created_at": "2026-12-25T22:16:43",
+  "description": "## [1.15.0-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.1-dev.2...v1.15.0-dev.1) (2026-12-25)\n\n### ✨ New Features\n\n* BaconReader and BaconReader Premium: add Open subreddit from sidebar, a button that opens the posts of a subreddit you searched for ([af25d0b](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/af25d0b2c080b9038320af2aeb78a7f02caeb311))",
+  "download_url": "https://github.com/JoanComasFdz/baconreader-morphe-patches/releases/download/v1.15.0-dev.1/patches-1.15.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.14.1-dev.2"
+  "version": "1.15.0-dev.1"
 }
