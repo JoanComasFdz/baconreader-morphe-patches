@@ -1,3 +1,9 @@
+## [1.14.1-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.0...v1.14.1-dev.1) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: say that you need to log in, or to moderate an NSFW subreddit, instead of "This subreddit is private" ([c5028d2](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c5028d29979315575567d9fdb8c110909d201b0d))
+
 ## [1.14.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-24)
 
 ### 🐛 Bug Fixes

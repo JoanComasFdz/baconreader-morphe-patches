@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T01:04:45",
-  "description": "## [1.14.0](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* BaconReader and BaconReader Premium: \"Export settings\" now includes the Imgur proxy settings and the quote line color, and \"Import settings\" restores them, also from a file exported with the Reseam patches ([46ac8fb](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/46ac8fbf3c251b0197df49c8b5cae1eb3e550425))\n\n### ✨ New Features\n\n* BaconReader and BaconReader Premium: add Christmas theme, a Santa hat and snow on the toolbars and Santa's sleigh crossing the screen, from December 1 to January 6 ([3af4bf8](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/3af4bf8e6bb865281d1213910828b3135f40a164))",
-  "download_url": "https://github.com/JoanComasFdz/baconreader-morphe-patches/releases/download/v1.14.0/patches-1.14.0.mpp",
+  "created_at": "2026-12-25T18:08:41",
+  "description": "## [1.14.1-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.0...v1.14.1-dev.1) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* BaconReader and BaconReader Premium: say that you need to log in, or to moderate an NSFW subreddit, instead of \"This subreddit is private\" ([c5028d2](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/c5028d29979315575567d9fdb8c110909d201b0d))",
+  "download_url": "https://github.com/JoanComasFdz/baconreader-morphe-patches/releases/download/v1.14.1-dev.1/patches-1.14.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.14.0"
+  "version": "1.14.1-dev.1"
 }
