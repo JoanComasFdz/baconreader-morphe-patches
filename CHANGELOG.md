@@ -1,3 +1,9 @@
+## [1.14.1-dev.2](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.1-dev.1...v1.14.1-dev.2) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* BaconReader and BaconReader Premium: say why an NSFW subreddit is hidden instead of showing only "Go to Reddit to view mature content" ([eeb93b9](https://github.com/JoanComasFdz/baconreader-morphe-patches/commit/eeb93b9e6cbb8e87ecd026d1e4a1c576b5f7803c))
+
 ## [1.14.1-dev.1](https://github.com/JoanComasFdz/baconreader-morphe-patches/compare/v1.14.0...v1.14.1-dev.1) (2026-12-25)
 
 ### 🐛 Bug Fixes
