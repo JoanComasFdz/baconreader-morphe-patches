@@ -116,6 +116,11 @@ internal static partial class Listings
                 return refused;
             }
 
+            if (subreddit is not null && world.FindSubreddit(subreddit) is { IsNsfw: true })
+            {
+                return Answers.Json(ListingData.Listing([things.Link(world.MatureContentPlaceholder, viewer)], null, null));
+            }
+
             var posts = PostsOf(world, subreddit, viewer);
             if (posts is null)
             {
@@ -192,7 +197,7 @@ internal static partial class Listings
     // The posts a feed shows: null when it names a subreddit the world doesn't have, as Reddit answers 404.
     private static IEnumerable<Post>? PostsOf(RedditWorld world, string? subreddit, Account? viewer)
     {
-        var all = world.PostsUnlocked;
+        var all = world.PostsUnlocked.Where(post => !post.Subreddit.IsNsfw);
         if (subreddit is null)
         {
             var subscribed = viewer?.Subscriptions ?? [];

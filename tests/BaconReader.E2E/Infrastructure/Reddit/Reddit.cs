@@ -238,6 +238,12 @@ public sealed partial class Reddit(RedditWorld world)
         world.AddTrouble(new RequestTrouble(RedditWorld.CommentsOf(PostTitled(title)), TimeSpan.FromSeconds(seconds)));
 
     /// <summary>
+    /// "r/&lt;subreddit&gt; is NSFW, and Reddit sends only its post "Go to Reddit to view mature content"": as it does to
+    /// apps for users who moderate no NSFW subreddit.
+    /// </summary>
+    public void TheSubredditIsNsfw(string subreddit) => world.Subreddit(subreddit).IsNsfw = true;
+
+    /// <summary>
     /// "Reddit answers the posts of r/&lt;subreddit&gt; with "&lt;status&gt;"" (<c>"500 Internal Server Error"</c>): an
     /// error, with Reddit's error JSON.
     /// </summary>

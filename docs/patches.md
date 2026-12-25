@@ -28,7 +28,7 @@ What broke since 2023.
 | [Keep replies to blocked users](patches/keep-replies-to-blocked-users.md) | The replies to a blocked user's comment show, under a placeholder for the comment. |
 | [Save videos with sound](patches/save-videos-with-sound.md) | Reddit videos saved with "Save to device" keep their sound. |
 | [Save RedGIFs videos](patches/save-redgifs-videos.md) | RedGIFs videos save to the device with "Save", as GIFs and Reddit videos do. |
-| [Show request errors](patches/show-request-errors.md) | A failed Reddit request shows its real error instead of BaconReader's message that it stopped working in July 2023. |
+| [Show request errors](patches/show-request-errors.md) | A failed Reddit request shows its real error, and a subreddit Reddit hides from you says why, instead of BaconReader's message that it stopped working in July 2023 or that the subreddit is private. |
 
 ## ✨ Features
 
@@ -41,6 +41,7 @@ What broke since 2023.
 | [Show tables](patches/show-tables.md) | Tables in comments and posts show as a grid of rows and columns. |
 | [Markdown editor](patches/markdown-editor.md) | A big text box with Reddit's formats above it and a character counter, for comments, replies, edits, messages and |
 | [Subreddit wikis](patches/subreddit-wikis.md) | A subreddit's wiki opens from its sidebar and from the post list's menu, and "Find in page" finds a text in it. |
+| [Open subreddit from sidebar](patches/open-subreddit-from-sidebar.md) | A subreddit's sidebar, which a search for a subreddit shows too, gets a button that opens its posts. |
 | [Search comments](patches/search-comments.md) | A search button on posts finds the comments with a text or a user name. |
 | [Load more comments](patches/load-more-comments.md) | Posts open with up to 500 comments, and fewer "load more comments" to tap. |
 | [Show user avatars](patches/show-user-avatars.md) | The author's avatar shows before the name, as on Reddit's website. |

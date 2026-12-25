@@ -115,6 +115,8 @@
     <string name="revanced_baconreader_quote_line_color_downvotes">Theme: downvotes</string>
     <string name="revanced_baconreader_quote_line_color_text">Theme: text</string>
     <string name="revanced_baconreader_user_avatars_error">Could not load user avatars: %s</string>
+    <string name="revanced_baconreader_request_error_logged_out">You\'re not logged in. Reddit shows its subreddits in apps only to users who are logged in.\n\nTo log in, open the left menu and tap \"Add account\".</string>
+    <string name="revanced_baconreader_request_error_nsfw">This subreddit is NSFW. Reddit shows NSFW subreddits in apps only to users who moderate one.\n\nTo see it, create an NSFW subreddit of your own on reddit.com, with this account. It can be private and empty.</string>
     <string name="revanced_flair_filter_button">Flair</string>
     <string name="revanced_flair_filter_content_description">Flair filter</string>
     <string name="revanced_flair_filter_content_description_chosen">Flair filter: %s</string>
@@ -187,6 +189,7 @@
     <string name="revanced_baconreader_wiki_find_previous">Previous match</string>
     <string name="revanced_baconreader_wiki_find_next">Next match</string>
     <string name="revanced_baconreader_wiki_find_close">Close search</string>
+    <string name="revanced_baconreader_open_subreddit">Open subreddit</string>
     <string name="revanced_baconreader_chat_notification_text">Tap to open Reddit chat</string>
     <string name="revanced_baconreader_chat_notification_channel">Reddit chat</string>
     <!-- Account colors -->
