@@ -193,5 +193,6 @@ The ports follow ReVanced's BaconReader merge requests !6989 and !6998 closely: 
   - Full screen post videos, ported from baconreader-reseam-patches;
   - Disable final release announcement;
   - Subreddit wikis;
+  - Open subreddit from sidebar;
   - Remove Log out;
   - the drawer's version footer.
