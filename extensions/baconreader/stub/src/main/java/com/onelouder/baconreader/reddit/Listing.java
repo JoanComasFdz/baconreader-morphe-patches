@@ -6,6 +6,11 @@ package com.onelouder.baconreader.reddit;
 import java.util.List;
 
 public class Listing extends Thing {
+    public static class ListingData extends ThingData {
+        public String after;
+        public List<Thing> children;
+    }
+
     public <T> List<T> getChildren(Class<T> type) {
         return null;
     }
