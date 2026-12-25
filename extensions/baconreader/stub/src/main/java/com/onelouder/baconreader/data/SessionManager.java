@@ -6,6 +6,10 @@ package com.onelouder.baconreader.data;
 import java.util.List;
 
 public class SessionManager {
+    public static synchronized SessionToken getToken() {
+        return null;
+    }
+
     public static synchronized String getUsername() {
         return null;
     }
