@@ -23,6 +23,7 @@ What broke since 2023.
 | [Fix meme templates](patches/fix-meme-templates.md) | The drawing screen's meme templates load again, with Imgflip's 100 most used ones. |
 | [Fix empty saved files](patches/fix-empty-saved-files.md) | Saving a post's media to the device no longer leaves an empty file next to the saved one. |
 | [Fix slide show](patches/fix-slide-show.md) | The Slide Show View fits the screen again, and a long post text scrolls. |
+| [Fix post screen crash](patches/fix-post-screen-crash.md) | A post's screen no longer crashes when Android restarts it while the post loads. |
 | [Fix Reddit links](patches/fix-reddit-links.md) | Share links, video links and other Reddit links open in BaconReader instead of its browser. |
 | [Fix Open in Browser and Share](patches/fix-open-in-browser-and-share.md) | "Open in Browser" and "Share" in BaconReader's browser use the page it shows, not the one it opened first. |
 | [Keep replies to blocked users](patches/keep-replies-to-blocked-users.md) | The replies to a blocked user's comment show, under a placeholder for the comment. |
