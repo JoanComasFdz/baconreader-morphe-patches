@@ -20,6 +20,7 @@ What broke since 2023.
 | [Fix unread messages](patches/fix-unread-messages.md) | The orange inbox envelope turns back to normal once every message is read. |
 | [Fix lost post votes](patches/fix-lost-post-votes.md) | A vote made on a post while its comments load stays on the post in the post list. |
 | [Fix load more comments](patches/fix-load-more-comments.md) | "load more comments" loads the hidden comments again. |
+| [Fix duplicate comments](patches/fix-duplicate-comments.md) | A post's comments no longer show twice. |
 | [Fix meme templates](patches/fix-meme-templates.md) | The drawing screen's meme templates load again, with Imgflip's 100 most used ones. |
 | [Fix empty saved files](patches/fix-empty-saved-files.md) | Saving a post's media to the device no longer leaves an empty file next to the saved one. |
 | [Fix slide show](patches/fix-slide-show.md) | The Slide Show View fits the screen again, and a long post text scrolls. |
